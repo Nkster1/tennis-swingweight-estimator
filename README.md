@@ -34,6 +34,8 @@ The second term can be computed exactly from weight and balance. It is the engin
 
 The size of that difference can be measured. In the dataset, 636 rackets share their weight (within 0.5 g), balance (within 0.05 cm) and length with at least one other racket (168 such groups). Within those groups swingweight still varies with a standard deviation of about 5.7 kg·cm², which corresponds to a mean absolute error of about 4.5. Even a perfect model could not average much better than that.
 
+![Histogram of swingweight minus the group average for rackets with identical weight, balance and length](docs/img/identical-rackets.png)
+
 ## 2. Best point estimate
 
 All numbers are out-of-fold MAE from 5-fold cross-validation stratified by brand (n = 1,253). Lower is better.
@@ -48,6 +50,8 @@ All numbers are out-of-fold MAE from 5-fold cross-validation stratified by brand
 | + head size, brand (linear) | 5.4 |
 | Best model, ensemble (nested CV) | 5.3 |
 | *Limit from identical rackets* | *≈ 4.5* |
+
+![Bar chart of cross-validated error as inputs are added, with the limit from identical rackets as a dashed line](docs/img/baseline-ladder.png)
 
 Most of the gain comes from weight and balance: together they cut the error from 10.0 to 6.0. Brand alone barely helps, since guessing the brand's average only moves the error from 10.0 to 9.8.
 
@@ -68,6 +72,10 @@ Nested-CV leaderboard (5 outer folds, hyperparameters tuned inside each fold):
 | Ridge (linear) | 5.44 ± 0.17 | 7.26 ± 0.31 | 57% |
 
 "Within ±5" is the share of predictions within 5 kg·cm² of the true value.
+
+Out-of-fold predictions of the ridge model, and the residuals by brand:
+
+![Predicted vs actual swingweight and residuals by brand for the ridge model](docs/img/predicted-vs-actual.png)
 
 ### Quick estimate by hand
 
