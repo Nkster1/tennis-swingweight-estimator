@@ -121,10 +121,6 @@ pip install -e .
 jupyter notebook notebooks/supervised_swingweight_prediction.ipynb
 ```
 
-## Data
-
-The analysis uses a table of 1,379 racquets collected from a public online racquet database. The table is not included here, because the database's terms of use restrict copying and automated collection of its content and we do not have permission to redistribute it. See [`DATA.md`](DATA.md) for the format the notebook expects, so you can use your own measurements or another source.
-
 ## Beyond the point estimate
 
 The [`archive/`](archive/) folder holds work outside the main result: prediction intervals (conformal, quantile regression, Gaussian process), GANs that generate synthetic rackets, AutoML runs, and early experiments on the original 263-racket dataset.
